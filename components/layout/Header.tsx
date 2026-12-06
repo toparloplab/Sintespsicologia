@@ -1,13 +1,32 @@
 
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 
+const navigationLinks = [
+  { href: "#inicio", label: "Inicio" },
+  { href: "#especialidades", label: "Especialidades" },
+  { href: "#profesional", label: "Conoce a Patricia" },
+  { href: "#servicios", label: "Servicios" },
+  { href: "#consulta-online", label: "Consulta online" },
+  { href: "#preguntas-frecuentes", label: "Preguntas frecuentes" },
+  { href: "#citas", label: "Citas" },
+  { href: "#contacto", label: "Localización" },
+];
+
 export default function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <header className="site-header">
       <div className="header-container">
 
-        {/* Logotipo */}
-        <a href="/" className="logo">
+        <a
+          href="#inicio"
+          className="logo"
+          onClick={() => setMenuOpen(false)}
+        >
           <Image
             src="/assets/logo.jpg"
             alt="SINTES Psicología"
@@ -17,18 +36,33 @@ export default function Header() {
           />
         </a>
 
-        {/* Menú de navegación */}
-        <nav className="main-navigation">
-          <a href="/">Inicio</a>
-          <a href="#nosotros">Nosotros</a>
-          <a href="#servicios">Servicios</a>
-          <a href="#contacto">Contacto</a>
-        </nav>
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+          aria-expanded={menuOpen}
+          aria-controls="main-navigation"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
 
-        {/* Botón de cita */}
-        <a href="#contacto" className="header-button">
-          Solicitar cita
-        </a>
+        <nav
+          id="main-navigation"
+          className={`main-navigation ${menuOpen ? "is-open" : ""}`}
+        >
+          {navigationLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={() => setMenuOpen(false)}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
 
       </div>
     </header>
