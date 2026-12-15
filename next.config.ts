@@ -1,12 +1,16 @@
+
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  experimental: {
-    agentFeedback: true,
+  // Generar archivos estáticos para Cloudflare Pages
+  output: "export",
+
+  // Desactivar la optimización de imágenes del servidor
+  images: {
+    unoptimized: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
+
+  // Mantener la configuración existente de Tailwind CSS 4
   turbopack: {
     rules: {
       "*.css": {
