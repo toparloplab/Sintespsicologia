@@ -7,6 +7,9 @@ import Appointment from "@/components/sections/Appointment";
 import Location from "@/components/sections/Location";
 import FAQ from "@/components/sections/FAQ";
 import Professional from "@/components/sections/Professional";
+import FloatingContact from "@/components/layout/FloatingContact";
+import Reviews from "@/components/sections/Reviews";
+
 
 export default function Home() {
   return (
@@ -18,11 +21,13 @@ export default function Home() {
         <Specialties />
         <Professional />
         <Services />
+        <Reviews />
         <OnlineConsultation />
         <Appointment />
         <FAQ />
         <Location />
       </main>
+      <FloatingContact />
     </>
   );
 }

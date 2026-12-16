@@ -344,11 +344,51 @@ a {
   transition: background 0.25s ease, transform 0.25s ease;
 }
 
-.section-button:hover,
 .location-button:hover {
   background: var(--color-primary-dark);
   transform: translateY(-2px);
 }
+
+
+/* BOTÓN DOCTORALIA */
+
+.doctoralia-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  margin-top: 20px;
+  padding: 14px 20px;
+
+  background: #FFFFFF;
+  border: 1px solid #DCE5DE;
+  border-radius: 14px;
+
+  color: var(--color-primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition: all 0.25s ease;
+}
+
+.doctoralia-button img {
+  display: block;
+  width: 125px;
+  height: auto;
+}
+
+.doctoralia-button:hover {
+  border-color: var(--color-primary);
+  box-shadow: 0 5px 16px rgba(7, 91, 85, 0.10);
+  transform: translateY(-2px);
+}
+
+.doctoralia-arrow {
+  font-size: 1.1rem;
+}
+
 
 /* =========================================
    9. ESPECIALIDADES
@@ -430,6 +470,7 @@ a {
   max-width: 100%;
 }
 
+
 /* =========================================
    13. CONTACTO Y LOCALIZACIÓN
 ========================================= */
@@ -445,8 +486,8 @@ a {
   margin: 0 auto;
   padding: 50px;
 
-  background: var(--color-primary);
-  border: 1px solid var(--color-primary-dark);
+  background: #E8EEE9;
+  border: 1px solid #DCE5DE;
   border-radius: var(--radius-card);
 
   box-shadow: 0 8px 28px rgba(7, 91, 85, 0.12);
@@ -458,12 +499,12 @@ a {
 }
 
 .location-label {
-  color: #D7E8DE;
+  color: var(--color-primary) !important;
 }
 
 .location-intro h2 {
   margin-bottom: 15px;
-  color: var(--color-white);
+  color: var(--color-primary-dark) !important;
   font-size: clamp(2.1rem, 3.5vw, 3rem);
   line-height: 1.15;
 }
@@ -471,7 +512,7 @@ a {
 .location-intro p {
   max-width: 650px;
   margin-bottom: 0;
-  color: #E1ECE6;
+  color: var(--color-text) !important;
   line-height: 1.8;
 }
 
@@ -519,7 +560,7 @@ a {
   display: block;
   margin-bottom: 8px;
 
-  color: var(--color-primary);
+  color: var(--color-primary) !important;
   font-size: 0.73rem;
   font-weight: 700;
   letter-spacing: 1.2px;
@@ -527,13 +568,13 @@ a {
 
 .location-details h3 {
   margin-bottom: 12px;
-  color: var(--color-primary-dark);
+  color: var(--color-primary-dark) !important;
   font-size: 1.45rem;
 }
 
 .location-details p {
   margin-bottom: 15px;
-  color: var(--color-text-light);
+  color: var(--color-text-light) !important;
   font-size: 0.95rem;
   line-height: 1.8;
 }
@@ -560,13 +601,13 @@ a {
 .location-footer {
   margin-top: 30px;
   padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-top: 1px solid rgba(7, 91, 85, 0.18);
   text-align: center;
 }
 
 .location-footer p {
   margin: 0;
-  color: #E1ECE6;
+  color: var(--color-text-light) !important;
   font-size: 0.85rem;
 }
 
@@ -1286,5 +1327,576 @@ a {
 
   .professional-image {
     height: 350px;
+  }
+}
+
+/* =========================================
+   ACCESOS FLOTANTES DE CONTACTO
+========================================= */
+
+.floating-contact {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.floating-contact-button {
+  display: flex;
+  width: 58px;
+  height: 58px;
+  padding: 0 17px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  color: var(--color-white);
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: var(--shadow-card);
+  transition:
+    width 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.floating-contact-button:hover,
+.floating-contact-button:focus-visible {
+  width: 150px;
+  transform: translateX(-3px);
+  box-shadow: 0 8px 24px rgba(55, 75, 62, 0.18);
+}
+
+.floating-contact-button svg {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+}
+
+.floating-contact-label {
+  opacity: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: opacity 0.2s ease;
+}
+
+.floating-contact-button:hover .floating-contact-label,
+.floating-contact-button:focus-visible .floating-contact-label {
+  opacity: 1;
+  transition-delay: 0.1s;
+}
+
+.floating-appointment {
+  background: var(--color-primary);
+}
+
+.floating-whatsapp {
+  background: #168A45;
+}
+
+/* FORMULARIO DE SOLICITUD DE CITA */
+
+.appointment-form-section {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 35px;
+  margin-top: 35px;
+  padding: 35px;
+  background: #F8FAF7;
+  border: 1px solid #E8EEE8;
+  border-radius: var(--radius-image);
+}
+
+.appointment-form-intro h3 {
+  margin: 0 0 12px;
+  color: var(--color-primary-dark);
+  font-size: 1.8rem;
+}
+
+.appointment-form-intro p {
+  margin: 0;
+  color: var(--color-text-light);
+  line-height: 1.75;
+}
+
+.appointment-form {
+  min-width: 0;
+}
+
+.appointment-form-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 17px;
+}
+
+.appointment-form-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--color-primary-dark);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.appointment-form-fields label span {
+  display: inline;
+  color: var(--color-text-light);
+  font-weight: 400;
+}
+
+.appointment-form-full {
+  grid-column: 1 / -1;
+}
+
+.appointment-form-fields input,
+.appointment-form-fields select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #D7E0D9;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--color-text);
+  font: inherit;
+}
+
+.appointment-form-fields input:focus,
+.appointment-form-fields select:focus {
+  outline: 2px solid rgba(7, 91, 85, 0.2);
+  border-color: var(--color-primary);
+}
+
+.appointment-form-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 18px 0;
+  color: var(--color-text-light);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.appointment-form-consent input {
+  margin-top: 3px;
+  accent-color: var(--color-primary);
+}
+
+.appointment-form-submit {
+  min-height: 47px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.appointment-form-submit:hover {
+  background: var(--color-primary-dark);
+  transform: translateY(-2px);
+}
+
+.appointment-form-note {
+  margin: 12px 0 0;
+  color: var(--color-text-light);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .appointment-form-section {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .floating-contact {
+    right: 14px;
+    bottom: 18px;
+    gap: 10px;
+  }
+
+  .floating-contact-button {
+    width: 54px;
+    height: 54px;
+    padding: 0 15px;
+  }
+
+  .floating-contact-label {
+    display: none;
+  }
+
+  .appointment-form-section {
+    margin-top: 24px;
+    padding: 23px 18px;
+    border-radius: 20px;
+  }
+
+  .appointment-form-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .appointment-form-full {
+    grid-column: auto;
+  }
+}
+
+
+/* =========================================
+   14. OPINIONES Y RESEÑAS
+========================================= */
+
+.reviews-section {
+  padding: 45px 24px;
+  background: var(--color-background);
+  overflow: hidden;
+}
+
+.reviews-container {
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 45px;
+
+  background: #E8EEE9;
+  border: 1px solid #DCE5DE;
+  border-radius: var(--radius-card);
+
+  box-shadow: 0 8px 28px rgba(7, 91, 85, 0.08);
+}
+
+/* CABECERA */
+
+.reviews-header {
+  margin-bottom: 35px;
+  text-align: center;
+}
+
+.reviews-label {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--color-primary);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.reviews-header h2 {
+  margin-bottom: 15px;
+  color: var(--color-primary-dark);
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  line-height: 1.2;
+}
+
+.reviews-header p {
+  max-width: 650px;
+  margin: 0 auto 20px;
+  color: var(--color-text);
+  line-height: 1.8;
+}
+
+/* VALORACIÓN GENERAL */
+
+.reviews-rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.reviews-rating strong {
+  color: var(--color-primary-dark);
+  font-size: 2rem;
+}
+
+.reviews-stars {
+  color: #FBBC05;
+  font-size: 1.4rem;
+  letter-spacing: 3px;
+}
+
+.reviews-count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 6px;
+  color: var(--color-text-light);
+  font-size: 0.85rem;
+}
+
+/* LOGOTIPO GOOGLE */
+
+.google-logo {
+  display: inline-flex;
+  font-family: Arial, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.google-logo span:nth-child(1),
+.google-logo span:nth-child(4) {
+  color: #4285F4;
+}
+
+.google-logo span:nth-child(2),
+.google-logo span:nth-child(6) {
+  color: #EA4335;
+}
+
+.google-logo span:nth-child(3) {
+  color: #FBBC05;
+}
+
+.google-logo span:nth-child(5) {
+  color: #34A853;
+}
+
+/* CARRUSEL */
+
+.reviews-track-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 12px;
+
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+
+  cursor: grab;
+}
+
+.reviews-track-wrapper:active {
+  cursor: grabbing;
+}
+
+.reviews-track-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.reviews-track {
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+  width: max-content;
+}
+
+/* TARJETAS */
+
+.reviews-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 290px;
+
+  height: 230px;
+  min-height: 230px;
+  max-height: 230px;
+  padding: 20px;
+
+  overflow: hidden;
+
+  background: #FFFFFF;
+  border: 1px solid #DCE5DE;
+  border-top: 3px solid #4285F4;
+  border-radius: 20px;
+
+  box-shadow: var(--shadow-card);
+}
+
+.reviews-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-shrink: 0;
+}
+
+.reviews-card-header .google-logo {
+  font-size: 1.15rem;
+}
+
+.reviews-card-source {
+  color: var(--color-text-light);
+  font-size: 0.72rem;
+}
+
+.reviews-card-stars {
+  margin-bottom: 13px;
+  color: #FBBC05;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  flex-shrink: 0;
+}
+
+.reviews-card-text {
+  color: var(--color-text);
+  font-size: 0.88rem;
+  line-height: 1.65;
+
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+
+  white-space: pre-line;
+}
+
+.reviews-card-footer {
+  margin-top: auto;
+  padding-top: 12px;
+
+  color: var(--color-text-light);
+  font-size: 0.78rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* NAVEGACIÓN INFERIOR */
+
+.reviews-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+
+  margin-top: 32px;
+  margin-bottom: 10px;
+}
+
+.reviews-navigation button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 42px;
+
+  width: 42px;
+  height: 42px;
+  padding: 0;
+
+  background: #FFFFFF;
+  border: 1px solid var(--color-primary);
+  border-radius: 50%;
+
+  color: var(--color-primary);
+  cursor: pointer;
+
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.reviews-navigation button:last-child {
+  background: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.reviews-navigation button:hover {
+  background: var(--color-primary-dark);
+  color: #FFFFFF;
+  transform: scale(1.05);
+}
+
+.reviews-navigation button svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* INDICADOR CENTRAL */
+
+.reviews-navigation-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.indicator-bar {
+  display: block;
+  width: 24px;
+  height: 5px;
+  border-radius: 20px;
+  background: var(--color-primary);
+}
+
+.indicator-dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-secondary);
+}
+
+/* ENLACE A GOOGLE */
+
+.reviews-source {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.reviews-source a {
+  color: var(--color-primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.reviews-source a:hover {
+  color: #4285F4;
+}
+
+/* ADAPTACIÓN A MÓVILES */
+
+@media (max-width: 600px) {
+  .reviews-section {
+    padding: 35px 16px;
+  }
+
+  .reviews-container {
+    padding: 28px 18px;
+  }
+
+  .reviews-card {
+    flex-basis: 270px;
+    height: 220px;
+    min-height: 220px;
+    max-height: 220px;
+    padding: 18px;
+  }
+
+  .reviews-navigation {
+    gap: 18px;
+    margin-top: 26px;
+  }
+
+  .reviews-navigation button {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .reviews-navigation button svg {
+    width: 18px;
+    height: 18px;
   }
 }

@@ -1,5 +1,6 @@
 
 import Reveal from "@/components/animations/Reveal";
+import AppointmentRequestForm from "@/components/sections/AppointmentRequestForm";
 
 export default function Location() {
   return (
@@ -69,14 +70,20 @@ export default function Location() {
                 <span>WhatsApp</span>
               </div>
 
-              {/* CÓMO LLEGAR */}
+             {/* BOTÓN DOCTORALIA */}
               <a
-                href="https://www.google.com/maps/dir/?api=1&destination=37.350973237217396,-6.0495466360458146"
+                href="https://www.doctoralia.es/clinicas/sintes-psicologia?saasonly=true#contact-section"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="location-button"
+                className="doctoralia-button"
+                aria-label="Visitar el perfil de SINTES Psicología en Doctoralia"
               >
-                Cómo llegar <span>↗</span>
+                <img
+                  src="/images/doctoralia-logo.png"
+                  alt="Doctoralia"
+                />
+                <span>Ver nuestro perfil</span>
+                <span className="doctoralia-arrow">↗</span>
               </a>
 
             </div>
@@ -101,6 +108,14 @@ export default function Location() {
           </Reveal>
 
         </div>
+
+
+        {/* FORMULARIO DE SOLICITUD DE CITA */}
+        <Reveal direction="up" delay={0.15}>
+          <AppointmentRequestForm />
+        </Reveal>
+
+        {/* PIE DE SECCIÓN */}
 
         {/* PIE DE SECCIÓN */}
         <Reveal
